@@ -1,0 +1,2 @@
+This file is only here so that Triforce's Mods menu installs Wallet Plus (it installs folders that hold a romfs folder).
+The game never reads it. Wallet Plus itself is hsml\WalletPlus.dll, loaded by the HSML loader.

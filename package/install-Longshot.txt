@@ -1,0 +1,20 @@
+Wallet Plus 1.0.0 for Longshot
+For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0.
+
+INSTALL
+1. Close Longshot.
+2. Open Longshot's game root: the folder that holds the bin and romfs folders. With the portable launcher, that is
+   the version's folder (for example stable\v3.1.1).
+3. Extract everything in this zip into that folder. If Windows asks, merge the bin and mods folders.
+   You should end up with bin\mfplat.dll beside bin\longshot.exe, hsml\hsml.dll, and mods\Wallet Plus.
+   Already have HSML 1.3.0 or newer from another mod? Then you can skip bin\mfplat.dll and the hsml folder.
+4. Start the game. hsml.log, in the game root, should show "[Wallet Plus] running".
+
+USE
+While playing a save, open the menu:
+- Controller: HOLD L + R + Minus for about one second (Xbox pads: LB + RB + View). A tap is not enough.
+- Keyboard: press F6.
+The full guide is in mods\Wallet Plus\README.md.
+
+Don't combine this with another mod that changes the wallet size.
+HSML loader by ClaudioSchmidt (MIT): hsml\LICENSE.txt.
