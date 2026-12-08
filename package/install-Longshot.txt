@@ -1,4 +1,4 @@
-Wallet Plus 1.0.0 for Longshot
+Wallet Plus 1.1.0 for Longshot
 For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0.
 
 INSTALL

@@ -1,6 +1,6 @@
 # Wallet Plus
 
-For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0, on PC through Triforce or Longshot.
+For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0, on PC through Triforce or Longshot. A smaller version, the bigger wallets without the menu and gifts, runs on a Switch 2 and in Lichii (see [Switch 2 and Lichii](#switch-2-and-lichii)).
 
 - **Adult's Wallet holds 1,000** rupees (normally 500). You can switch this on or off.
 - **Giant's Wallet holds 9,999** rupees (normally 1,000). You can switch this on or off.
@@ -70,9 +70,21 @@ If you delete the mod without doing this, a raised wallet stays at the larger si
 
 Tested on Triforce v0.9.0 with game update 2.0.0, with the keyboard and with a controller. Longshot loads the same game code through the same HSML loader, but it has not been tested. If something goes wrong, `hsml.log` says what the mod did, and the mod switches itself off on a game build it was not made for.
 
+## Switch 2 and Lichii
+
+On a Switch 2 (kaiHEN or ns2jb-modloader) and in the Lichii emulator, a mod can't run code of its own yet: no plugins, no overlays. The Switch 2 and Lichii download is a patch of the game's code instead. It has the bigger wallets only, with no menu and no gifts. You choose the wallets by installing one of its three folders: both wallets, the Adult's Wallet only, or the Giant's Wallet only. The steps for each are in its `Wallet Plus - install.txt`.
+
+The patch doesn't change the size saved in your save. It changes what the game reads: a saved 1,000 (the Giant's Wallet) reads as 9,999, and a saved 500 (the Adult's Wallet) as 1,000. Take the patch away and the wallets are back to normal. Because the PC version does change the saved size, switch both sizes Off in its menu and save before moving a save from PC to a Switch 2 or Lichii.
+
+On PC, use the Triforce or Longshot download, which has the menu and the gifts. Triforce can apply the patch too (its code mods), but never install both.
+
+Tested with Triforce applying the patch (game update 2.0.0): the pause menu shows 1,000 and 9,999, and rupee counts above the normal sizes are kept. Picking up rupees was not tried in game; the game's add-rupees code checks the wallet's size through one of the patched reads. The patch has not been tried in Lichii or on a Switch 2 yet.
+
 ## Build from source
 
 Run `build.cmd`. It uses the llvm-mingw compiler that comes with Triforce's tools (`%USERPROFILE%\Downloads\Programs\tools\llvm-mingw\bin`, or pass another folder). It runs the checks in `src\test_logic.c` and `src\test_dll.c` first, then writes `dist\Wallet Plus` and the downloads for Triforce and Longshot, plus the source zip. The HSML loader it bundles is in `third_party\hsml-1.3.0`.
+
+The Switch 2 and Lichii download comes from `switch\make_ips.py` (Python 3; `build.cmd` runs it, or set `PY` to another Python). Its comment explains the patch: where the game reads the wallet's size, and where the few instructions it adds are placed.
 
 How it works: `src\wallet_plus.c` hooks two of the game's functions. After the game's movement update, about four times a second, it reads from the game's data which wallet Link owns and sets the wallet's capacity through the game's own setter; gifts are paid the same way. After the game's controller update, it reads the controller for the menu and, while the menu is open, gives the game an idle controller. Nothing runs before a save is being played. To keep gifts per save, it also watches the save files the port opens for the game (through the exe's import of Windows' `CreateFileW`): reading a slot's `progress.sav` is that save being loaded, writing it is the game saving.
 
