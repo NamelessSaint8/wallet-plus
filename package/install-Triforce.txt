@@ -1,4 +1,4 @@
-Wallet Plus 1.0.0 for Triforce
+Wallet Plus 1.1.0 for Triforce
 For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0.
 
 INSTALL

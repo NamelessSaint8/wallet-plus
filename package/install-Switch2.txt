@@ -1,0 +1,39 @@
+Wallet Plus 1.1.0 for the Switch 2 and Lichii
+For The Legend of Zelda: Ocarina of Time (Switch 2), update 2.0.0.
+
+The Adult's Wallet holds 1,000 rupees (normally 500) and the Giant's Wallet 9,999 (normally 1,000).
+This version is a patch of the game's code: it has no menu and no rupee gifts, which need the PC version
+(Triforce or Longshot). You choose the wallets by choosing the folder:
+
+    Wallet Plus (both wallets)
+    Wallet Plus (Adult's Wallet only)
+    Wallet Plus (Giant's Wallet only)
+
+Install ONE of the three. With two at once, one of them wins and the other does nothing.
+
+LICHII
+1. In Lichii, right-click the game and choose Open Mod Data Location.
+2. Copy one of the folders inside this zip's Lichii folder into it, with its exefs folder inside.
+3. Start the game.
+
+SWITCH 2 WITH kaiHEN (20261128.1 or newer)
+1. Copy the kaihen folder from "Switch 2 (kaiHEN)" to the root of the microSD card. If asked, merge the folders.
+2. In kaihen\exefs_patches on the card, delete the two Wallet Plus folders you don't want.
+3. Start the game.
+
+SWITCH 2 WITH ns2jb-modloader
+1. Copy the ns2jb-modloader folder from "Switch 2 (ns2jb-modloader)" to the root of the microSD card. If asked,
+   merge the folders.
+2. In ns2jb-modloader\exefs_patches on the card, delete the two Wallet Plus folders you don't want.
+3. Install the mods as ns2jb-modloader describes, then start the game.
+
+NOTES
+- Game update 2.0.0 only. On another version the loader leaves the patch out.
+- Your save keeps the normal sizes. Take the patch away and the wallets are back to 500 and 1,000.
+- Played this save with the PC version of Wallet Plus? Switch both sizes Off in its menu and save before you bring
+  the save here. Otherwise an Adult's Wallet the PC version raised to 1,000 counts as a Giant's Wallet here.
+- Don't combine this with another mod that changes the wallet size.
+- On PC, use the Triforce or Longshot download instead, never both: it has the menu and the gifts.
+- Tested with Triforce applying the same patch. Not yet tried in Lichii or on a Switch 2.
+
+Source and license (MIT): https://github.com/NamelessSaint8/wallet-plus
